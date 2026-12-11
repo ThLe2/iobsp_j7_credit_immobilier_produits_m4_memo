@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L'épargne et l'employeur</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.enc.ex{background:#F1F8F3;border-left-color:#2F7A4F}.enc.ex .t{color:#2F7A4F}
+.enc p,.situ p{margin:6px 0}.situ .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--vert);margin-bottom:6px}
+p.src,.src{font-size:13px;color:var(--gris-moyen)}
+h3{font-family:Georgia,"Times New Roman",serif;font-size:17px;color:var(--prune-fonce);margin:26px 0 8px}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">IOBSP Niveau 2 · Journée 7 <span>/</span> Crédit immobilier (2/3) — Module 4</div><h1>L'épargne et l'employeur</h1><p class="sous">Fiche mémo détaillée — PEL, CEL et prêt Action Logement</p>
+</div></header>
+<div class="wrap">
+<a class="dl" href="J7_M4_Fiche_memo.pdf" download>⬇ Télécharger la fiche mémo (PDF)</a>
+<div class="enc al"><span class="t">LE POINT COMMUN DES TROIS RESSOURCES</span><p><b>Vos clients ne vous en parleront pas.</b> Ils évoqueront leur projet, leur apport, parfois leur banque — mais presque jamais leur plan d'épargne logement ni leur employeur, <b>parce qu'ils ne font pas le lien</b>. <b>Ce module est donc autant commercial que technique : il apprend quoi DEMANDER.</b></p></div>
+<h2><span class="num">1 ·</span>Le plan d'épargne logement</h2>
+<table><thead><tr><th><b>Point</b></th><th><b>Contenu</b></th></tr></thead><tbody>
+<tr><td><b>Fonctionnement</b></td><td><b>DEUX TEMPS</b> : ① une <b>phase d'épargne</b> — versement à l'ouverture puis versements réguliers <b>OBLIGATOIRES</b> · ② un <b>DROIT À PRÊT</b> après une durée minimale de détention</td></tr>
+<tr><td><b>Le plafond</b></td><td>Il porte sur <b>LES VERSEMENTS, PAS SUR LE SOLDE</b> : les intérêts capitalisés peuvent le faire dépasser. <i>61 200 € en 2026</i></td></tr>
+<tr><td><b>Durée minimale</b></td><td><b>4 ans</b> de détention pour ouvrir des droits à prêt</td></tr>
+<tr><td><b>Montant du droit à prêt</b></td><td>Il dépend des <b>INTÉRÊTS ACQUIS</b> pendant la phase d'épargne. <i>Lien direct entre effort d'épargne et capacité d'emprunt</i></td></tr>
+</tbody></table>
+<div class="situ"><p><b>AUCUN RETRAIT PARTIEL POSSIBLE. Le moindre retrait entraîne la CLÔTURE du plan.</b> Information à donner au client : elle le prend souvent au dépourvu</p></div>
+<p><b>Retraits</b></p>
+<div class="enc al"><span class="t">LE POINT SUR LEQUEL TOUT LE MONDE SE TROMPE</span><p><b>Le taux du prêt PEL n'est PAS le taux de l'année où le client emprunte. C'EST LE TAUX EN VIGUEUR À LA DATE OÙ LE PLAN A ÉTÉ OUVERT</b>, fixé une fois pour toutes et garanti.</p><p>Conséquence : un plan ouvert il y a quinze ans et un plan ouvert l'an dernier <b>n'ouvrent pas droit au même taux</b>. Selon les périodes, le prêt d'épargne logement peut être <b>très compétitif</b> ou <b>moins intéressant qu'un prêt classique</b>. <b>Le réflexe est donc DOUBLE : « détenez-vous un PEL ? » ET « DEPUIS QUAND ? »</b></p></div>
+<h2><span class="num">2 ·</span>Le compte épargne logement</h2>
+<table><thead><tr><th></th><th><b>Le PEL</b></th><th><b>Le CEL</b></th></tr></thead><tbody>
+<tr><td><b>Retraits</b></td><td><b>AUCUN retrait partiel</b> — tout retrait clôture le plan</td><td><b>LIBRES à tout moment</b>, sans clôture, dans la limite d'un <b>solde minimum</b> <i>(300 €)</i></td></tr>
+<tr><td><b>Versements</b></td><td><b>Périodiques OBLIGATOIRES</b></td><td><b>AUCUNE obligation</b> de versement périodique</td></tr>
+<tr><td><b>Plafond de versements</b></td><td><i>61 200 €</i></td><td>Plus faible <i>(15 300 €)</i></td></tr>
+<tr><td><b>Rémunération</b></td><td>Plus élevée</td><td><b>Moins rémunérateur</b></td></tr>
+<tr><td><b>Durée minimale pour le prêt</b></td><td>4 ans</td><td><b>PLUS COURTE — 18 mois</b></td></tr>
+<tr><td><b>Montant du prêt</b></td><td>Plus élevé</td><td>Nettement plus <b>modeste</b> <i>(23 000 € max)</i></td></tr>
+</tbody></table>
+<div class="enc"><span class="t">DEUX POINTS PRATIQUES SUR LE CEL</span><p><b>UN SEUL CEL par personne</b>, quel que soit le nombre de banques où l'on est client. Pour un compte ouvert <b>avant une certaine date</b>, le prêt pouvait financer une <b>résidence secondaire</b> — ce n'est <b>plus le cas</b> pour un compte ouvert aujourd'hui.</p></div>
+<h2><span class="num">3 ·</span>Le cumul, et le point que personne ne connaît</h2>
+<div class="enc ex"><span class="t">LE CUMUL PEL + CEL</span><p>Un même titulaire peut détenir <b>un PEL ET un CEL</b>, à condition qu'ils soient dans <b>LA MÊME BANQUE</b>. Les <b>droits à prêt des deux produits S'ADDITIONNENT</b> au sein d'un même prêt d'épargne logement, dans la limite d'un <b>plafond global</b> nettement supérieur à celui du CEL seul. <i>92 000 €, contre 23 000 € pour un CEL seul</i></p></div>
+<div class="enc al"><span class="t">LA CESSION DES DROITS À PRÊT — L'INFORMATION QUE VOS CLIENTS IGNORENT</span><p><b>Les droits à prêt peuvent être CÉDÉS entre membres d'une même famille</b>, sous conditions.</p><p>Concrètement : un <b>parent</b> ou un <b>grand-parent</b> détenant un PEL dont il ne se servira pas peut <b>transmettre ses droits</b> à son enfant pour financer son acquisition. Le bénéficiaire doit lui-même détenir un plan ou un compte, ouvert depuis une durée minimale.</p><p><b>Ce que cela change à la découverte :</b> sur un dossier de jeune primo-accédant, la bonne question n'est plus seulement « avez-vous un PEL ? » mais <b>« ET DANS VOTRE FAMILLE ? »</b>. <i>Les conditions précises et le périmètre familial exact n'ont pas été relevés sur le texte : le principe est énoncé, les modalités sont à vérifier.</i></p></div>
+<h2><span class="num">4 ·</span>Le prêt Action Logement</h2>
+<table><thead><tr><th><b>Point</b></th><th><b>Contenu</b></th></tr></thead><tbody>
+<tr><td><b>Ce que c'est</b></td><td>Ex-« <b>1 % logement</b> » ou « prêt patronal ». Financé par la <b>PARTICIPATION DES EMPLOYEURS À L'EFFORT DE CONSTRUCTION</b>. <b>Ni un produit bancaire, ni une aide de l'État</b> : une ressource issue du <b>monde de l'entreprise</b></td></tr>
+<tr><td><b>LA CONDITION CLÉ</b></td><td>Réservé aux <b>salariés d'entreprises assujetties</b> — secteur privé non agricole atteignant un certain effectif. <i>Au moins 10 salariés</i></td></tr>
+<tr><td><b>Usage</b></td><td><b>Résidence principale</b></td></tr>
+<tr><td><b>Ressources</b></td><td>Plafonds selon la <b>zone</b> et la <b>composition du foyer</b>, appréciés sur le <b>RFR N-2</b></td></tr>
+</tbody></table>
+<div class="situ"><p>Taux <b>très bas et FIXE</b> <i>(1 % hors assurance depuis le 1er septembre 2023)</i> · montant <b>plafonné</b> <i>(jusqu'à 30 000 €)</i> et limité à une <b>fraction du coût de l'opération</b> <i>(40 %)</i> · durée <i>jusqu'à 25 ans</i></p></div>
+<p><b>Conditions financières</b></p>
+<p><b>Deux précisions</b> Un <b>logement neuf</b> doit respecter la <b>réglementation environnementale</b> en vigueur · un prêt Action Logement <b>antérieur</b> doit être <b>intégralement soldé</b> avant d'en demander un nouveau <b>Au-delà du prêt</b></p>
+<div class="situ"><p>L'organisme propose d'<b>autres dispositifs</b>, dont une <b>prime destinée aux primo-accédants</b>. <b>Vérifier l'offre en vigueur</b> au moment du dossier : elle évolue</p></div>
+<div class="enc al"><span class="t">LE POINT CONTRE-INTUITIF</span><p><b>Le droit ne dépend PAS de la situation personnelle du client, mais de SON EMPLOYEUR.</b> Deux clients aux revenus et au projet identiques peuvent avoir, <b>l'un un droit, l'autre non</b> — selon l'entreprise qui les emploie. <b>C'est donc une question de DÉCOUVERTE, pas une question de produit.</b></p></div>
+<h2><span class="num">5 ·</span>Ce que l'empilement change — l'exemple chiffré</h2>
+<p><i>243 000 € à financer sur 25 ans. Taux de démonstration, cohérents entre eux.</i></p>
+<table><thead><tr><th><b>Scénario</b></th><th><b>Mensualité totale</b></th><th><b>Total des intérêts</b></th></tr></thead><tbody>
+<tr><td><b>UN SEUL prêt classique à 3,25 %</b></td><td>1 184,18 €</td><td>112 253,53 €</td></tr>
+<tr><td><b>EMPILEMENT — PTZ 40 000 € à 0 % + prêt Action Logement 30 000 € à 1 % + prêt PEL 25 000 € à 3,20 % + solde 148 000 € à 3,25 %</b></td><td>1 088,79 €</td><td>83 637,85 €</td></tr>
+<tr class="tot"><td><b>ÉCART</b></td><td>− 95,39 € / mois</td><td><b>− 28 615,68 €</b></td></tr>
+</tbody></table>
+<div class="enc ex"><span class="t">CE QUE L'EXEMPLE DÉMONTRE</span><p><b>Près de 28 600 € d'économie d'intérêts — SANS AUCUNE NÉGOCIATION DE TAUX.</b> Simplement des <b>questions posées au bon moment</b>.</p><p><i>Un client qui ignore ces ressources emprunte plus cher que nécessaire, et il ne le saura jamais. Les lui faire découvrir, c'est votre valeur ajoutée — et elle se chiffre.</i></p></div>
+<div class="enc ci"><span class="t">LES TROIS QUESTIONS À POSER SYSTÉMATIQUEMENT EN DÉCOUVERTE</span><p><b>①</b> Détenez-vous un <b>PEL ou un CEL</b>, et <b>DEPUIS QUAND</b> ?</p><p><b>②</b> Quelqu'un dans votre <b>FAMILLE</b> en détient-il un dont il ne se servira pas ?</p><p><b>③</b> Quel est votre <b>EMPLOYEUR</b> ?</p></div>
+<div class="enc ex"><span class="t">CE QUI TOMBE À L'EXAMEN</span><p>• <b>PEL</b> : deux temps — épargne puis droit à prêt · <b>4 ans</b> minimum · versements obligatoires · <b>aucun retrait partiel</b>, tout retrait clôture.</p><p>• <b>Le taux du prêt PEL dépend de la DATE D'OUVERTURE du plan</b>, pas de l'année de l'emprunt.</p><p>• Le <b>montant du droit à prêt</b> dépend des <b>intérêts acquis</b>.</p><p>• <b>CEL</b> : retraits libres sans clôture · pas de versement obligatoire · <b>18 mois</b> minimum · droits plus modestes · <b>un seul par personne</b>.</p><p>• <b>Cumul PEL + CEL</b> : dans la <b>même banque</b>, droits additionnés dans la limite d'un plafond global.</p><p>• <b>Cession des droits à prêt</b> entre membres d'une même famille, sous conditions.</p><p>• <b>Prêt Action Logement</b> : financé par la <b>participation des employeurs</b> · le droit dépend de <b>l'EMPLOYEUR</b> · résidence principale · conditions de ressources · taux bas et fixe · montant plafonné.</p></div>
+<p><b><i>Sources vérifiées au 19 août 2026.</i></b> <i>Régimes du plan et du compte épargne logement décrits d'après des sources spécialisées concordantes ; prêt Action Logement d'après l'organisme et des sources concordantes. Arrêté du 18 juillet 2022, annexe A, section B.4.</i> <b><i>L'exemple chiffré a été calculé et vérifié</i></b> <i>en interne : mensualités par la formule d'annuité constante, le PTZ étant traité en remboursement linéaire.</i> <b><i>RÉSERVES IMPORTANTES :</i></b> <i>les</i> <b><i>taux de PEL et de CEL cités valent pour un produit ouvert en 2026</i></b> <i>— ils dépendent de la</i> <b><i>DATE D'OUVERTURE</i></b> <i>et sont révisés périodiquement, donc</i> <b><i>jamais universels</i></b> <i> ; les</i> <b><i>conditions exactes de la cession des droits à prêt</i></b> <i>— périmètre familial, durée minimale exigée du bénéficiaire —</i> <b><i>n'ont pas été relevées sur le texte</i></b> <i> ; les</i> <b><i>conditions du prêt Action Logement</i></b> <i>sont fixées par l'organisme et évoluent, à vérifier au moment du dossier. Le</i> <b><i>régime fiscal</i></b> <i>du PEL et du CEL diffère selon que le produit a été ouvert avant ou depuis le 1er janvier 2018 : ce point relève du conseil fiscal et</i> <b><i>n'est pas développé ici</i></b> <i>.</i></p>
+</div>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</body></html>
